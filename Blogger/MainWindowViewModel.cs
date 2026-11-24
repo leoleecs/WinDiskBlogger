@@ -186,6 +186,36 @@ namespace Blogger
             TreeRoots.Clear();
             Build();
         }
+
+
+        public  string TrimStartRoot(string fullPath)
+        {
+            foreach (var folder in _folders)
+            {
+                if (fullPath.StartsWith(folder))
+                {
+                    return fullPath.Substring(folder.Length).TrimStart(Path.DirectorySeparatorChar);
+                }
+            }
+            return fullPath;
+        }
+
+        public void GetRecentFiles()
+        {
+            var recentFiles = FastRecentFilesFinder.GetMostRecentlyModifiedFiles(
+                _folders,
+                topCount: 30,
+                useUtc: false,
+                includeSubdirectories: true
+            );
+
+            var vm = new RecentModifiedFilesWindowViewModel();
+            vm.RecentFiles = recentFiles.Select(x => new RecentFileInfo(x.FilePath, x.LastWriteTime, TrimStartRoot(x.FilePath))).ToList();
+            var recentFilesWindow = new RecentModifiedFilesWindow();
+            recentFilesWindow.DataContext = vm;
+            recentFilesWindow.ShowDialog();
+        }
+
         public void ChooseNewFolder()
         {
             var dialog = new Ookii.Dialogs.Wpf.VistaFolderBrowserDialog();

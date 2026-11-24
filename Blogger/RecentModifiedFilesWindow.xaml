@@ -1,0 +1,40 @@
+﻿<Window
+    x:Class="Blogger.RecentModifiedFilesWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:Blogger"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:xp="clr-namespace:XamlPearls.Miscellaneous;assembly=XamlPearls"
+    Title="RecentModifiedFilesWindow"
+    Width="800"
+    Height="650"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid>
+        <ListBox AlternationCount="1" ItemsSource="{Binding RecentFiles}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal">
+                        <Label
+                            Width="500"
+                            Margin="5"
+                            Content="{Binding Display}">
+                            <i:Interaction.Triggers>
+                                <i:EventTrigger EventName="MouseDoubleClick">
+                                    <xp:CallMethodAction MethodName="OpenFile" TargetObject="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}">
+                                        <xp:Parameter Value="{Binding}" />
+                                    </xp:CallMethodAction>
+                                </i:EventTrigger>
+                            </i:Interaction.Triggers>
+                        </Label>
+
+                        <TextBlock Margin="5" Text="{Binding LastWriteTime, StringFormat=MM-dd-yyyy HH:mm:ss}" />
+
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
