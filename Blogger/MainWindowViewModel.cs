@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
 using Atomtick.Configuration;
+using CommunityToolkit.Mvvm.Input;
 using GongSolutions.Wpf.DragDrop;
 using WinDiskBlogger;
 
@@ -30,14 +31,14 @@ namespace Blogger
             _folders = new List<string>(8);
             foreach (var folder in folders)
             {
-                _folders.Add(_configSource.Read(_configSource.SelectConfigItem(folder)).ToString());
+                _folders.Add(_configSource.Read(_configSource.Select(folder)).ToString());
             }
 
             TreeRoots = new ObservableCollection<ObservableFileSystemItem>();
             Build();
 
-            OpenInExplorerCommand = new DelegateCommand<ObservableFileSystemItem>(OpenInExplorer);
-            RenameCommand = new DelegateCommand<ObservableFileSystemItem>(Rename);
+            OpenInExplorerCommand = new RelayCommand<ObservableFileSystemItem>(OpenInExplorer);
+            RenameCommand = new RelayCommand<ObservableFileSystemItem>(Rename);
         }
 
         private void Rename(ObservableFileSystemItem item)
@@ -53,8 +54,10 @@ namespace Blogger
                 Process.Start("explorer.exe", item.FullPath);
         }
 
-        public DelegateCommand<ObservableFileSystemItem> OpenInExplorerCommand { get; }
-        public DelegateCommand<ObservableFileSystemItem> RenameCommand { get; }
+        #region Commands
+        public RelayCommand<ObservableFileSystemItem> OpenInExplorerCommand { get; }
+        public RelayCommand<ObservableFileSystemItem> RenameCommand { get; }
+        #endregion
 
         public ObservableCollection<NavItem> NavItems { get; set; }
 

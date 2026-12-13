@@ -1,8 +1,9 @@
-﻿using System.Collections.ObjectModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
 
 namespace WinDiskBlogger
 {
-    public class ObservableFileSystemItem : BindableBase
+    public class ObservableFileSystemItem : ObservableObject
     {
         private string _fullPath;
         private ItemType _itemType;

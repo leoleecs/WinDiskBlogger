@@ -76,9 +76,9 @@ namespace WinDiskBlogger
 
             var configSource = Application.Current.Properties["configs"] as PrimitiveConfigSource;
 
-            var width_i = configSource.SelectConfigItem("MainWindow.WidthRatio");
+            var width_i = configSource.Select("MainWindow.WidthRatio");
             var width = configSource.Read(width_i).ToDouble();
-            var height_i = configSource.SelectConfigItem("MainWindow.HeightRatio");
+            var height_i = configSource.Select("MainWindow.HeightRatio");
             var height = configSource.Read(height_i).ToDouble();
 
             this.Width = currentScreen.WorkingArea.Width * width;

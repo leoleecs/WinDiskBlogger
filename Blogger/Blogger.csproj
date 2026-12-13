@@ -55,8 +55,8 @@
     </COMReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Atomtick.Common" Version="2026.8.7.1" />
-    <PackageReference Include="Atomtick.Configuration" Version="2026.8.7.1" />
+    <PackageReference Include="Atomtick.ZCommon" Version="2026.12.12.3" />
+    <PackageReference Include="Atomtick.ZConfiguration" Version="2026.12.12" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="DryIoc" Version="5.4.3" />
     <PackageReference Include="DryIoc.dll" Version="5.4.3" />
